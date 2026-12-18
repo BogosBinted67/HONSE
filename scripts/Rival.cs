@@ -16,7 +16,7 @@ public partial class Rival : RigidBody2D
 		DECLINE,
 	}
 	public State currentState = State.IDLE;
-
+	[Export] int baseSpeed = 100;
 	[Export] int speed = GD.RandRange(10, 20);
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -36,7 +36,7 @@ public partial class Rival : RigidBody2D
 			
 			Vector2 velocity = phyState.LinearVelocity;
 
-			velocity.X =  100 * speed;
+			velocity.X = baseSpeed  * speed;
 			phyState.LinearVelocity = velocity;
 
 		}

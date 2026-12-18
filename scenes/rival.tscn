@@ -409,11 +409,13 @@ animations = [{
 "speed": 24.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
-size = Vector2(399.99994, 150.99998)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_shu2b"]
+radius = 54.285
+height = 168.22
 
 [node name="Rival" type="RigidBody2D" unique_id=1162046563 node_paths=PackedStringArray("_animSprite") groups=["rival"]]
 can_sleep = false
+lock_rotation = true
 script = ExtResource("1_shu2b")
 _animSprite = NodePath("AnimatedSprite2D")
 
@@ -425,4 +427,4 @@ animation = &"running"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460894508]
 scale = Vector2(1.0000001, 1.0000001)
-shape = SubResource("RectangleShape2D_0wfyh")
+shape = SubResource("CapsuleShape2D_shu2b")

@@ -10,59 +10,64 @@ public partial class MiniGame : Node
 	[Export] Timer _countdownTimer;
 	[Export] Marker2D _spawn;
 	[Export] TileMapLayer _tiles;
-	[Export] RayCast2D _chunkRay;
+	[Export] Array<TextureRect> _lifeSprites;
 	int chunkRange = 16;
-	Vector2 playerPos;
-	Vector2I tileCoords;
-	
+	int fenceSpawnRange = 20;
+	int lastCheckTileX = int.MinValue;
+	bool canSpawn = true;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_player.Position = _spawn.Position;
-		/* SpawnTiles(new Vector2I(34,1), 0,new Vector2I(0,0)); */
-		/* RemoveTiles(new Vector2I(3,1)); */
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		Array<Vector2I> generatedTiles = _tiles.GetUsedCells();
 		float time = (float)_countdownTimer.TimeLeft;
 		_countdownLBL.Text = time.ToString("F0");
-		playerPos = _tiles.ToLocal(_player.GlobalPosition);
-		tileCoords = _tiles.LocalToMap(playerPos);
-		GD.Print(tileCoords);
-		if (tileCoords.X % chunkRange == 0)
+
+		Array<Vector2I> generatedTiles = _tiles.GetUsedCells();
+		Vector2 playerPos = _tiles.ToLocal(_player.GlobalPosition);
+		Vector2I tileCoords = _tiles.LocalToMap(playerPos);
+		Vector2 localPos = _tiles.MapToLocal(tileCoords);
+		Vector2 globalPos = _tiles.ToGlobal(localPos);
+		/* GD.Print(tileCoords); */
+		/* GD.Print(globalPos); */
+		if (tileCoords.X != lastCheckTileX && tileCoords.X % chunkRange == 0)
 		{
+			lastCheckTileX = tileCoords.X;
 			for (int i = 0; i < chunkRange; i++)
 			{
-				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 1),0,new Vector2I(0,0));
+				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 1), 0, new Vector2I(0, 0));
+			}
+			
+			if (tileCoords.X % fenceSpawnRange == 0)
+			{
+				int chance = GD.RandRange(0, 1	);
+				if (chance == 1)
+				{
+					SpawnFence((int)globalPos.X + 2000);
+					GD.Print("Fence spawned");
+				}
 			}
 		}
+
 		for (int i = 0; i < generatedTiles.Count; i++)
 		{
 			if (generatedTiles[i].X < tileCoords.X - chunkRange)
 			{
 				RemoveTiles(generatedTiles[i]);
-				GD.Print("chunk deleted");
+				/* GD.Print("chunk deleted"); */
 			}
 		}
 	}
-    public override void _PhysicsProcess(double delta)
-    {
-       /*  if (_chunkRay.IsColliding())
-		{
-			GodotObject collider = _chunkRay.GetCollider();
-			if (collider is TileMapLayer tile && tile.IsInGroup("ground"))
-			{
-				Vector2 offset = _chunkRay.TargetPosition.Normalized() * 0.1f;
-				Vector2 hit = tile.ToLocal(_chunkRay.GetCollisionPoint() + offset);
-				tileCoords = tile.LocalToMap(hit);
-			}
-		} */
-    }
+	public override void _PhysicsProcess(double delta)
+	{
 
-	
+	}
+
+
 	public void _on_countdown_timeout()
 	{
 		_player.ChangeState(Player.State.RUNNING);
@@ -76,5 +81,29 @@ public partial class MiniGame : Node
 	{
 		_tiles.EraseCell(tileCoord);
 	}
-	
+	public void SpawnFence(int xPos)
+	{
+		Fence f = (Fence)_fence.Instantiate();
+		AddChild(f);
+		f.GlobalPosition = new Vector2(xPos, f.GlobalPosition.Y);
+	}
+
+	void _on_player_update_health(int life)
+	{
+		if (life <= 2)
+		{
+			_lifeSprites[2].Visible = false;
+		}
+		if (life <= 1)
+		{
+			_lifeSprites[1].Visible = false;
+		}
+		if (life <= 0)
+		{
+			_lifeSprites[0].Visible = false;
+			_player.ChangeState(Player.State.DECLINE);
+			//emit gameover.
+		}
+	}
+
 }

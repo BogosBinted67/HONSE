@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://b7gad25daodw4" path="res://sprites/honse_worldtiles/grass2.png" id="4_0gcsj"]
 [ext_resource type="PackedScene" uid="uid://fu3ybu33oske" path="res://scenes/fence.tscn" id="5_3kuml"]
 [ext_resource type="Texture2D" uid="uid://dq7p85rt7mx5h" path="res://sprites/honse_worldtiles/stable.png" id="6_v2cs6"]
+[ext_resource type="Texture2D" uid="uid://de5jmmsj1cnvw" path="res://icon.svg" id="7_burph"]
+[ext_resource type="Texture2D" uid="uid://dje7oojqwhr37" path="res://sprites/honse_worldtiles/background_compressed4.jpg" id="8_hd6k8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kuml"]
 texture = ExtResource("4_0gcsj")
@@ -18,7 +20,7 @@ tile_size = Vector2i(93, 105)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_3kuml")
 
-[node name="MiniGame" type="Node" unique_id=372160027 node_paths=PackedStringArray("_player", "_countdownLBL", "_countdownTimer", "_spawn", "_tiles", "_chunkRay")]
+[node name="MiniGame" type="Node" unique_id=372160027 node_paths=PackedStringArray("_player", "_countdownLBL", "_countdownTimer", "_spawn", "_tiles", "_lifeSprites")]
 script = ExtResource("1_0gcsj")
 _fence = ExtResource("5_3kuml")
 _player = NodePath("Player")
@@ -26,7 +28,7 @@ _countdownLBL = NodePath("Countdown/Countdown_LBL")
 _countdownTimer = NodePath("CountdownTimer")
 _spawn = NodePath("PlayerSpawn")
 _tiles = NodePath("Grass")
-_chunkRay = NodePath("Player/ChunkRay")
+_lifeSprites = [NodePath("Lives/Lives/Life"), NodePath("Lives/Lives/Life2"), NodePath("Lives/Lives/Life3")]
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=95659847]
 position = Vector2(40, 11)
@@ -36,12 +38,8 @@ _teleport = NodePath("../PlayerSpawn")
 jump = 500.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1914582946]
-position = Vector2(750, 0)
+position = Vector2(600, -50)
 zoom = Vector2(0.58, 0.58)
-
-[node name="ChunkRay" type="RayCast2D" parent="Player" unique_id=1136182424]
-position = Vector2(-3, 2)
-target_position = Vector2(0, 500)
 
 [node name="Countdown" parent="." unique_id=1896238668 instance=ExtResource("2_nrtvx")]
 
@@ -63,6 +61,43 @@ position = Vector2(167, -56)
 scale = Vector2(1.6659969, 1.6659969)
 texture = ExtResource("6_v2cs6")
 
+[node name="Lives" type="CanvasLayer" parent="." unique_id=392603815]
+
+[node name="Lives" type="HBoxContainer" parent="Lives" unique_id=880010511]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_right = 412.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="Life" type="TextureRect" parent="Lives/Lives" unique_id=879318794]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("7_burph")
+
+[node name="Life2" type="TextureRect" parent="Lives/Lives" unique_id=162274657]
+layout_mode = 2
+texture = ExtResource("7_burph")
+
+[node name="Life3" type="TextureRect" parent="Lives/Lives" unique_id=849448010]
+layout_mode = 2
+texture = ExtResource("7_burph")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=674346847]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1498508807]
+motion_mirroring = Vector2(4032, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1617475034]
+position = Vector2(1179, -461)
+texture = ExtResource("8_hd6k8")
+
+[connection signal="UpdateHealth" from="Player" to="." method="_on_player_update_health"]
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timeout"]
 
 [editable path="Countdown"]

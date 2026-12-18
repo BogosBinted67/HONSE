@@ -3,6 +3,7 @@ using System;
 
 public partial class Player : RigidBody2D
 {
+	[Signal] public delegate int UpdateHealthEventHandler(int newHealth);
 	[Export] AnimatedSprite2D _animSprite;
 	[Export] RayCast2D _ray;
 	[Export] Marker2D _teleport;
@@ -16,11 +17,25 @@ public partial class Player : RigidBody2D
 		DECLINE,
 	}
 	public State currentState = State.IDLE;
-	[Export] int speed = 20;
+	[Export] int baseSpeed = 100;
+	[Export] public int Speed = 5;
 	[Export] float jump = 400;
 
 	bool isGrounded = true;
 	bool canTelport = false;
+	[Export] int lives = 3;
+	public int Lives 
+	{
+		get
+		{
+			return lives;
+		}
+		set
+		{
+			lives--;
+			EmitSignal(SignalName.UpdateHealth, lives);
+		}
+	}
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -39,7 +54,7 @@ public partial class Player : RigidBody2D
 			if (isGrounded == true)
 			{
 				GD.Print("jump");
-				LinearVelocity += Vector2.Up * 100 * jump * (float)delta;
+				LinearVelocity += Vector2.Up * baseSpeed * jump * (float)delta;
 				isGrounded = false;
 			}
 
@@ -69,7 +84,7 @@ public partial class Player : RigidBody2D
 				phyState.Transform = pos;
 				canTelport = false;
 			} */
-			velocity.X =  100 * speed;
+			velocity.X =  baseSpeed * Speed;
 			phyState.LinearVelocity = velocity;
 
 		}

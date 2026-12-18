@@ -505,5 +505,5 @@ autoplay = "default"
 frame_progress = 0.73612803
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988578815]
-position = Vector2(73.5, 142.5)
+position = Vector2(210, 142.5)
 shape = SubResource("RectangleShape2D_jft03")

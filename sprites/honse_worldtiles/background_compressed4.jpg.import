@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl8raml263oe1"
-path="res://.godot/imported/grass.png-64e851ae5d5d4b431ba2f3bf8e47522f.ctex"
+uid="uid://dje7oojqwhr37"
+path="res://.godot/imported/background_compressed4.jpg-8d05a7e9aee3b41cfea21a9c19f62d0f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scripts/grass.png"
-dest_files=["res://.godot/imported/grass.png-64e851ae5d5d4b431ba2f3bf8e47522f.ctex"]
+source_file="res://sprites/honse_worldtiles/background_compressed4.jpg"
+dest_files=["res://.godot/imported/background_compressed4.jpg-8d05a7e9aee3b41cfea21a9c19f62d0f.ctex"]
 
 [params]
 

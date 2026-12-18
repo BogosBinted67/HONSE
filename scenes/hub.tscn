@@ -1,6 +1,20 @@
-[gd_scene format=3 uid="uid://cj6lr3m1degak"]
+[gd_scene format=4 uid="uid://cj6lr3m1degak"]
+
+[ext_resource type="Texture2D" uid="uid://b7gad25daodw4" path="res://sprites/honse_worldtiles/grass2.png" id="1_qssp3"]
+[ext_resource type="Script" uid="uid://3oxy6dkxi6ec" path="res://scripts/Hub.cs" id="1_w6xti"]
+[ext_resource type="PackedScene" uid="uid://2q5ukrpvgax8" path="res://scenes/player.tscn" id="3_7wvbm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d1od2"]
+texture = ExtResource("1_qssp3")
+texture_region_size = Vector2i(93, 105)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_w6xti"]
+tile_size = Vector2i(93, 105)
+sources/0 = SubResource("TileSetAtlasSource_d1od2")
 
 [node name="Hub" type="Node" unique_id=1078114645]
+script = ExtResource("1_w6xti")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1958613745]
 
@@ -60,3 +74,21 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 59
 text = "Race"
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1420213958]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -21.5
+offset_right = 21.5
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+value = 45.0
+
+[node name="Grass" type="TileMapLayer" parent="." unique_id=142803028 groups=["ground"]]
+z_index = 5
+tile_map_data = PackedByteArray("AAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAD//wYAAAAAAAAAAAD+/wYAAAAAAAAAAAD9/wYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_w6xti")
+
+[node name="Player" parent="." unique_id=1162046563 instance=ExtResource("3_7wvbm")]

@@ -175,7 +175,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"head_shake",
-"speed": 5.0
+"speed": 120.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -409,12 +409,13 @@ animations = [{
 "speed": 24.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
-size = Vector2(399.99994, 161.49998)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a7i4v"]
+radius = 54.285
+height = 168.22
 
 [node name="Player" type="RigidBody2D" unique_id=1162046563 node_paths=PackedStringArray("_animSprite", "_ray") groups=["player"]]
-position = Vector2(-9, 0)
 can_sleep = false
+lock_rotation = true
 script = ExtResource("1_5vs2b")
 _animSprite = NodePath("AnimatedSprite2D")
 _ray = NodePath("RayCast2D")
@@ -422,11 +423,12 @@ _ray = NodePath("RayCast2D")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=397135850]
 scale = Vector2(3.875, 3.875)
 sprite_frames = SubResource("SpriteFrames_jft03")
-animation = &"running"
+animation = &"head_shake"
+frame_progress = 0.57133156
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460894508]
 scale = Vector2(1.0000001, 1.0000001)
-shape = SubResource("RectangleShape2D_0wfyh")
+shape = SubResource("CapsuleShape2D_a7i4v")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=358486303]
 position = Vector2(0, -2)
