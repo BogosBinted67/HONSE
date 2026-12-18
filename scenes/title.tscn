@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bljolg553n054"]
+
+[node name="Title" type="CanvasLayer" unique_id=112092404]
+
+[node name="Title_LBL" type="Label" parent="." unique_id=730733506]
+offset_left = 53.0
+offset_top = 26.0
+offset_right = 873.0
+offset_bottom = 181.0
+theme_override_font_sizes/font_size = 113
+text = "HONSE"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=519560101]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -452.0
+offset_top = -135.0
+offset_right = 44.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 22
+
+[node name="Start_BTN" type="Button" parent="VBoxContainer" unique_id=663222146]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "START
+"
+flat = true
+alignment = 0
+
+[node name="Settings_BTN" type="Button" parent="VBoxContainer" unique_id=139798386]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "SETTINGS"
+flat = true
+alignment = 0
+
+[node name="Quit_BTN" type="Button" parent="VBoxContainer" unique_id=1794589135]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "QUIT TO DESKTOP
+"
+flat = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=174822742]
+offset_right = 40.0
+offset_bottom = 40.0

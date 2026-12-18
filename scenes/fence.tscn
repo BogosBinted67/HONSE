@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://fu3ybu33oske"]
+
+[ext_resource type="Texture2D" uid="uid://hmod3q4ajmby" path="res://sprites/honse_worldtiles/fence_hop.png" id="1_tphf0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jft03"]
+size = Vector2(119, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pivf"]
+size = Vector2(119, 351)
+
+[node name="Fence" type="Node2D" unique_id=155538355]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1529471341]
+position = Vector2(67, 67)
+scale = Vector2(2.046875, 2.046875)
+texture = ExtResource("1_tphf0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=340377232]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1778066672]
+position = Vector2(75.5, 80)
+shape = SubResource("RectangleShape2D_jft03")
+
+[node name="Area2D" type="Area2D" parent="Area2D" unique_id=1770781867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Area2D" unique_id=1630828915]
+position = Vector2(75.5, -293.5)
+shape = SubResource("RectangleShape2D_1pivf")

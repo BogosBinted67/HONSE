@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://y200qkvgtu2e"]
+
+[ext_resource type="Script" uid="uid://v520g7mnsjm4" path="res://scripts/MiniGame.cs" id="1_0gcsj"]
+[ext_resource type="PackedScene" uid="uid://2q5ukrpvgax8" path="res://scenes/player.tscn" id="1_gn4em"]
+[ext_resource type="PackedScene" uid="uid://dc57bbsf3kl3j" path="res://scenes/countdown.tscn" id="2_nrtvx"]
+[ext_resource type="Texture2D" uid="uid://b7gad25daodw4" path="res://sprites/honse_worldtiles/grass2.png" id="4_0gcsj"]
+[ext_resource type="PackedScene" uid="uid://fu3ybu33oske" path="res://scenes/fence.tscn" id="5_3kuml"]
+[ext_resource type="Texture2D" uid="uid://dq7p85rt7mx5h" path="res://sprites/honse_worldtiles/stable.png" id="6_v2cs6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kuml"]
+texture = ExtResource("4_0gcsj")
+texture_region_size = Vector2i(93, 105)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_v2cs6"]
+tile_size = Vector2i(93, 105)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_3kuml")
+
+[node name="MiniGame" type="Node" unique_id=372160027 node_paths=PackedStringArray("_player", "_countdownLBL", "_countdownTimer", "_spawn", "_tiles", "_chunkRay")]
+script = ExtResource("1_0gcsj")
+_fence = ExtResource("5_3kuml")
+_player = NodePath("Player")
+_countdownLBL = NodePath("Countdown/Countdown_LBL")
+_countdownTimer = NodePath("CountdownTimer")
+_spawn = NodePath("PlayerSpawn")
+_tiles = NodePath("Grass")
+_chunkRay = NodePath("Player/ChunkRay")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=95659847]
+position = Vector2(40, 11)
+
+[node name="Player" parent="." unique_id=1162046563 node_paths=PackedStringArray("_teleport") instance=ExtResource("1_gn4em")]
+_teleport = NodePath("../PlayerSpawn")
+jump = 500.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1914582946]
+position = Vector2(750, 0)
+zoom = Vector2(0.58, 0.58)
+
+[node name="ChunkRay" type="RayCast2D" parent="Player" unique_id=1136182424]
+position = Vector2(-3, 2)
+target_position = Vector2(0, 500)
+
+[node name="Countdown" parent="." unique_id=1896238668 instance=ExtResource("2_nrtvx")]
+
+[node name="CountdownTimer" type="Timer" parent="." unique_id=1944491965]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2018206771]
+
+[node name="Grass" type="TileMapLayer" parent="." unique_id=991306077 groups=["ground"]]
+z_index = 5
+tile_map_data = PackedByteArray("AAAUAAEAAAAAAAAAAAATAAEAAAAAAAAAAAASAAEAAAAAAAAAAAARAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAD//wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAD6/wEAAAAAAAAAAAD5/wEAAAAAAAAAAAD4/wEAAAAAAAAAAAD3/wEAAAAAAAAAAAAVAAEAAAAAAAAAAAAWAAEAAAAAAAAAAAAXAAEAAAAAAAAAAAAYAAEAAAAAAAAAAAAZAAEAAAAAAAAAAAAaAAEAAAAAAAAAAAAbAAEAAAAAAAAAAAAcAAEAAAAAAAAAAAAdAAEAAAAAAAAAAAAeAAEAAAAAAAAAAAAfAAEAAAAAAAAAAAAgAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_v2cs6")
+
+[node name="Stable" type="Sprite2D" parent="." unique_id=283140455]
+z_index = -1
+position = Vector2(167, -56)
+scale = Vector2(1.6659969, 1.6659969)
+texture = ExtResource("6_v2cs6")
+
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timeout"]
+
+[editable path="Countdown"]

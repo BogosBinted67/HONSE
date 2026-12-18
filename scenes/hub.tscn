@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cj6lr3m1degak"]
+
+[node name="Hub" type="Node" unique_id=1078114645]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1958613745]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1701127320]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -121.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Back_BTN" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1809334967]
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-4.225, 0)
+theme_override_font_sizes/font_size = 59
+text = "Back"
+
+[node name="Train_BTN" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=2054165642]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.24, 0)
+theme_override_font_sizes/font_size = 59
+text = "Training"
+
+[node name="Shop Button" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1135855866]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.24, 0)
+theme_override_font_sizes/font_size = 59
+text = "Shop"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer" unique_id=1192971794]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -90.0
+offset_right = 186.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 733
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer2" unique_id=641506271]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 59
+text = "Balance"
+
+[node name="Race_BTN" type="Button" parent="CanvasLayer/HBoxContainer2" unique_id=1915936463]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 59
+text = "Race"
