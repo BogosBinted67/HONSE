@@ -10,16 +10,16 @@ public partial class SceneManager : Node
 		Instance = this;
 	}
 
-	/* public void SwitchScene(string sceneID)
+	public void SwitchScene(string sceneID)
 	{
-<<<<<<< Updated upstream
-		CallDeferred
-=======
 		CallDeferred(MethodName.DefferedSwitchScene, sceneID);
->>>>>>> Stashed changes
 	}
-	private void DefferedSwitchSecene(string sceneID)
+	private void DefferedSwitchScene(string sceneID)
 	{
-		Error err = GetTree()
-	} */
+		Error err = GetTree().ChangeSceneToFile(sceneID);
+		if (err != Error.Ok)
+		{
+			GD.PrintErr($"Failed to load '{sceneID}': {err}");
+		}
+	}
 }
