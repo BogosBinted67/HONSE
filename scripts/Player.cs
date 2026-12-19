@@ -19,7 +19,6 @@ public partial class Player : RigidBody2D
 	[Export] int baseSpeed = 100;
 	[Export] public int Speed = 5;
 	[Export] float jump = 400;
-
 	bool isGrounded = true;
 
 	[Export] int lives = 3;
@@ -50,7 +49,8 @@ public partial class Player : RigidBody2D
 	}
 	public override void _PhysicsProcess(double delta)
 	{
-		if (currentState == State.RUNNING && Input.IsActionJustPressed("jump") && GetTree().CurrentScene.Name == "MiniGame")
+		if (currentState == State.RUNNING && Input.IsActionJustPressed("jump") && 
+		GetTree().CurrentScene.Name == "MiniGame")
 		{
 			if (isGrounded == true)
 			{
@@ -61,14 +61,13 @@ public partial class Player : RigidBody2D
 
 		}
 
-		if (_ray.IsColliding())
+		if (_ray.IsColliding() && LinearVelocity.Y >= 0)
 		{
 			GodotObject collider = _ray.GetCollider();
 			if (collider is TileMapLayer tile && tile.IsInGroup("ground"))
 			{
 				/* GD.Print("grounded is true"); */
 				isGrounded = true;
-
 			}
 		}
 	}
@@ -80,7 +79,7 @@ public partial class Player : RigidBody2D
 			ChangeState(State.WALKING);
 			Vector2I screenSize = GetWindow().Size;
 			Vector2 target = GetGlobalMousePosition();
-			GD.Print(target);
+			/* GD.Print(target); */
 			Vector2 mouseDis = target - this.GlobalPosition;
 			Vector2 flip = screenSize/2;
 			if (mouseDis.Length() > 6f)

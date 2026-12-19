@@ -4,6 +4,8 @@ using System;
 
 public partial class MiniGame : Node
 {
+	[Signal] public delegate int UpdateSpeedEventHandler(int newSpeed);
+
 	[Export] PackedScene _fence;
 	[Export] Player _player;
 	[Export] Label _countdownLBL;
@@ -16,7 +18,7 @@ public partial class MiniGame : Node
 	int fenceSpawnRange = 20;
 	int lastCheckTileX = int.MinValue;
 	bool canSpawn = true;
-
+	[Export] AudioStreamPlayer2D _bgMusic;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -29,6 +31,10 @@ public partial class MiniGame : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if (_bgMusic.Playing == false)
+		{
+			_bgMusic.Play();
+		}
 		float time = (float)_countdownTimer.TimeLeft;
 		_countdownLBL.Text = time.ToString("F0");
 
@@ -103,6 +109,7 @@ public partial class MiniGame : Node
 			_lifeSprites[0].Visible = false;
 			_player.ChangeState(Player.State.DECLINE);
 			_trainOver.Visible = true;
+			EmitSignal(SignalName.UpdateSpeed, GameManager.Instance.Speed);
 		}
 	}
 

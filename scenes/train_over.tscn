@@ -10,8 +10,9 @@ _data = {
 &"hoverdown": SubResource("Animation_5k5jm")
 }
 
-[node name="TrainOver" type="CanvasLayer" unique_id=1777391812]
+[node name="TrainOver" type="CanvasLayer" unique_id=1777391812 node_paths=PackedStringArray("_speedBar")]
 script = ExtResource("1_d0a4n")
+_speedBar = NodePath("SpeedBar")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1543082675]
 modulate = Color(1, 1, 1, 0.3254902)
@@ -31,6 +32,23 @@ grow_horizontal = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 65
 text = "Training Over"
+
+[node name="Train_TXT" type="Label" parent="Train_TXT" unique_id=376437594]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.5
+offset_top = 71.0
+offset_right = -87.5
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Speed:"
 
 [node name="ReturnButton" type="Button" parent="." unique_id=1050617450]
 anchors_preset = 8
@@ -55,16 +73,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -230.74075
-offset_top = -35.0
-offset_right = 230.74072
-offset_bottom = 35.0
+offset_left = -63.0
+offset_top = -24.0
+offset_right = 203.0
+offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 2
-min_value = 100.0
-max_value = 130.0
 step = 1.0
-value = 100.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=945701751]
 libraries/ = SubResource("AnimationLibrary_d0a4n")

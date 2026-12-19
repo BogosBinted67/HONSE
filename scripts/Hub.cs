@@ -7,11 +7,15 @@ public partial class Hub : Node
 	[Export] Player _player;
 	[Export] Label _balance;
 	[Export] Label _betAmount;
+	[Export] ProgressBar _speedBar;
+	string bal = $"Balance: $";
+	string bet = $"$";
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_player.Position = _spawn.Position;
-		
+		_speedBar.Value = GameManager.Instance.Speed;
+		_balance.Text = bal + GameManager.Instance.Money;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

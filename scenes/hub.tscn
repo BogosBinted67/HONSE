@@ -15,69 +15,61 @@ tile_size = Vector2i(93, 105)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_w6xti")
 
-[node name="Hub" type="Node" unique_id=1078114645 node_paths=PackedStringArray("_spawn", "_player")]
+[node name="Hub" type="Node" unique_id=1078114645 node_paths=PackedStringArray("_spawn", "_player", "_balance", "_betAmount", "_speedBar")]
 script = ExtResource("1_w6xti")
 _spawn = NodePath("PlayerSpawn")
 _player = NodePath("Player")
+_balance = NodePath("CanvasLayer/Balance_LBL")
+_betAmount = NodePath("Bet_BTN/Bet_LBL")
+_speedBar = NodePath("SpeedBar")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1958613745]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1701127320]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -121.0
-offset_bottom = 40.0
-grow_horizontal = 0
-
-[node name="Back_BTN" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1809334967]
-layout_mode = 2
+[node name="Back_BTN" type="Button" parent="CanvasLayer" unique_id=1809334967]
+offset_left = 22.0
+offset_top = 21.0
+offset_right = 166.0
+offset_bottom = 111.0
 size_flags_horizontal = 0
-offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-4.225, 0)
 theme_override_font_sizes/font_size = 59
 text = "Back"
 
-[node name="Train_BTN" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=2054165642]
-layout_mode = 2
+[node name="Train_BTN" type="Button" parent="CanvasLayer" unique_id=2054165642]
+offset_left = 755.0
+offset_right = 997.0
+offset_bottom = 90.0
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.24, 0)
 theme_override_font_sizes/font_size = 59
 text = "Training"
 
-[node name="Shop Button" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1135855866]
-layout_mode = 2
+[node name="Shop Button" type="Button" parent="CanvasLayer" unique_id=1135855866]
+offset_left = 1001.0
+offset_right = 1152.0
+offset_bottom = 90.0
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.24, 0)
 theme_override_font_sizes/font_size = 59
 text = "Shop"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer" unique_id=1192971794]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -186.0
-offset_top = -90.0
-offset_right = 186.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 733
-
-[node name="Balance_LBL" type="Label" parent="CanvasLayer/HBoxContainer2" unique_id=641506271]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 59
-text = "Balance"
-
-[node name="Race_BTN" type="Button" parent="CanvasLayer/HBoxContainer2" unique_id=1915936463]
-layout_mode = 2
+[node name="Race_BTN" type="Button" parent="CanvasLayer" unique_id=1915936463]
+offset_left = 990.0
+offset_top = 542.0
+offset_right = 1133.0
+offset_bottom = 632.0
 size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 59
 text = "Race"
+
+[node name="Balance_LBL" type="Label" parent="CanvasLayer" unique_id=641506271]
+offset_left = 25.5
+offset_top = 562.0
+offset_right = 250.5
+offset_bottom = 644.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 59
+text = "Balance: $0"
 
 [node name="SpeedBar" type="ProgressBar" parent="." unique_id=1339025191]
 anchors_preset = 8
@@ -92,12 +84,10 @@ offset_bottom = -278.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
-min_value = 100.0
-max_value = 130.0
 step = 1.0
 value = 100.0
 
-[node name="Label" type="Label" parent="SpeedBar" unique_id=113678704]
+[node name="Speed" type="Label" parent="SpeedBar" unique_id=113678704]
 layout_mode = 0
 offset_left = -126.0
 offset_top = -18.0
@@ -106,16 +96,6 @@ offset_bottom = 32.0
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 36
 text = "Speed"
-
-[node name="Label" type="Label" parent="SpeedBar/Label" unique_id=886373440]
-layout_mode = 0
-offset_left = -126.0
-offset_top = 473.0
-offset_right = 11.195129
-offset_bottom = 523.0
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 36
-text = "$0"
 
 [node name="Player" parent="." unique_id=1162046563 instance=ExtResource("3_7wvbm")]
 
@@ -127,7 +107,7 @@ tile_set = SubResource("TileSet_7wvbm")
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=751191018]
 position = Vector2(496, 492)
 
-[node name="Back_BTN" type="Button" parent="." unique_id=1772073211]
+[node name="Bet_BTN" type="Button" parent="." unique_id=1772073211]
 offset_left = 23.0
 offset_top = 454.0
 offset_right = 167.0
@@ -137,7 +117,17 @@ offset_transform_position_ratio = Vector2(-4.225, 0)
 theme_override_font_sizes/font_size = 59
 text = "Bet"
 
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Back_BTN" to="." method="_on_back_btn_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Train_BTN" to="." method="_on_train_btn_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/Shop Button" to="." method="_on_shop_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer2/Race_BTN" to="." method="_on_race_btn_pressed"]
+[node name="Bet_LBL" type="Label" parent="Bet_BTN" unique_id=886373440]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 20.0
+offset_right = 319.19513
+offset_bottom = 70.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 36
+text = "$0"
+
+[connection signal="pressed" from="CanvasLayer/Back_BTN" to="." method="_on_back_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/Train_BTN" to="." method="_on_train_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/Shop Button" to="." method="_on_shop_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Race_BTN" to="." method="_on_race_btn_pressed"]

@@ -16,7 +16,7 @@ public partial class RaceFinished : CanvasLayer
 	}
 	public void _on_main_update_bet(int betTXT)
 	{
-		_betLBL.Text = $"$"+betTXT.ToString();
+		_betLBL.Text = $"You Bet: $"+betTXT.ToString();
 	}
 	public void _on_main_update_rank(string rankTXT)
 	{
@@ -24,6 +24,6 @@ public partial class RaceFinished : CanvasLayer
 	}
 	public void _on_main_update_winnings(int winningsTXT)
 	{
-		_winningsLBL.Text = $"$"+winningsTXT.ToString();
+		_winningsLBL.Text = $"You Won: $"+winningsTXT.ToString();
 	}
 }
