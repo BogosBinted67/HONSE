@@ -22,7 +22,7 @@ public partial class Player : RigidBody2D
 	bool isGrounded = true;
 
 	[Export] int lives = 3;
-	public int Lives 
+	public int Lives
 	{
 		get
 		{
@@ -35,11 +35,19 @@ public partial class Player : RigidBody2D
 		}
 	}
 
-	
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		ChangeState(State.IDLE);
+		if (GameManager.Instance.isDarkHonsePurchased == true)
+		{
+
+		}
+		else
+		{
+			ChangeState(State.IDLE);
+		}
+
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -49,7 +57,7 @@ public partial class Player : RigidBody2D
 	}
 	public override void _PhysicsProcess(double delta)
 	{
-		if (currentState == State.RUNNING && Input.IsActionJustPressed("jump") && 
+		if (currentState == State.RUNNING && Input.IsActionJustPressed("jump") &&
 		GetTree().CurrentScene.Name == "MiniGame")
 		{
 			if (isGrounded == true)
@@ -75,13 +83,13 @@ public partial class Player : RigidBody2D
 	{
 		Vector2 velocity = phyState.LinearVelocity;
 		if (GetTree().CurrentScene.Name == "Hub")
-		{	
+		{
 			ChangeState(State.WALKING);
 			Vector2I screenSize = GetWindow().Size;
 			Vector2 target = GetGlobalMousePosition();
 			/* GD.Print(target); */
 			Vector2 mouseDis = target - this.GlobalPosition;
-			Vector2 flip = screenSize/2;
+			Vector2 flip = screenSize / 2;
 			if (mouseDis.Length() > 6f)
 			{
 				velocity.X = mouseDis.Normalized().X * baseSpeed * Speed;
@@ -98,11 +106,11 @@ public partial class Player : RigidBody2D
 			pos.Origin.X = Mathf.Wrap(pos.Origin.X, 0, screenSize.X);
 			phyState.Transform = pos;
 		}
-		
+
 		if (currentState == State.RUNNING)
 		{
-			velocity.X =  baseSpeed * Speed;
-			
+			velocity.X = baseSpeed * Speed;
+
 		}
 		phyState.LinearVelocity = velocity;
 
@@ -113,21 +121,60 @@ public partial class Player : RigidBody2D
 		switch (currentState)
 		{
 			case State.IDLE:
+				if (GameManager.Instance.isDarkHonsePurchased == true)
+				{
+
+				}
 				break;
 			case State.WALKING:
-				_animSprite.Play("walking");
+				if (GameManager.Instance.isDarkHonsePurchased == true)
+				{
+
+				}
+				else
+				{
+					_animSprite.Play("walking");
+				}
+
 				break;
 			case State.RUNNING:
-				_animSprite.Play("running");
+				if (GameManager.Instance.isDarkHonsePurchased == true)
+				{
+
+				}
+				else
+				{
+					_animSprite.Play("running");
+				}
+
 				break;
 			case State.VICTORY:
+				if (GameManager.Instance.isDarkHonsePurchased == true)
+				{
+
+				}
+				else
+				{
+
+				}
 				LinearDamp = 1;
 				break;
 			case State.ACCEPT:
-				_animSprite.Play("nod");
+				if (GameManager.Instance.isDarkHonsePurchased == true)
+				{
+					_animSprite.Play("nod");
+				}
+
 				break;
 			case State.DECLINE:
-				_animSprite.Play("head_shake");
+				if (GameManager.Instance.isDarkHonsePurchased == true)
+				{
+
+				}
+				else
+				{
+					_animSprite.Play("head_shake");
+				}
 				break;
 		}
 	}

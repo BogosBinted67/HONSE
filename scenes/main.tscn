@@ -33,7 +33,7 @@ tile_size = Vector2i(68, 95)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_choun")
 
-[node name="Main" type="Node" unique_id=235152832 node_paths=PackedStringArray("_placement", "_spawn", "_rival", "_racers", "_player", "_countdownLBL", "_countdownTimer", "_finishLine", "_raceBeginSFX", "_bgMusic", "_finishScreen")]
+[node name="Main" type="Node" unique_id=235152832 node_paths=PackedStringArray("_placement", "_spawn", "_rival", "_racers", "_player", "_countdownLBL", "_countdownTimer", "_finishLine", "_finishLineMarker", "_raceBeginSFX", "_bgMusic", "_finishScreen")]
 script = ExtResource("1_tefeu")
 _placement = [NodePath("Racers/Player/PlayerPlacement"), NodePath("Racers/Rival/RivalPlacement"), NodePath("Racers/Rival2/Rival2Placement"), NodePath("Racers/Rival3/Rival3Placement")]
 _spawn = [NodePath("Spawn/PlayerSpawn"), NodePath("Spawn/RivalSpawn"), NodePath("Spawn/Rival2Spawn"), NodePath("Spawn/Rival3Spawn")]
@@ -43,6 +43,7 @@ _player = NodePath("Racers/Player")
 _countdownLBL = NodePath("Countdown/Countdown_LBL")
 _countdownTimer = NodePath("CountdownTimer")
 _finishLine = NodePath("FinishLine")
+_finishLineMarker = NodePath("FinishLineMarker")
 _raceBeginSFX = NodePath("RaceBeginSFX")
 _bgMusic = NodePath("Racers/Player/BG")
 _finishScreen = NodePath("RaceFinished")
@@ -183,6 +184,9 @@ texture = ExtResource("11_ya4ey")
 
 [node name="RaceFinished" parent="." unique_id=915808263 instance=ExtResource("12_eb6dy")]
 visible = false
+
+[node name="FinishLineMarker" type="Marker2D" parent="." unique_id=36652460]
+position = Vector2(19965, 0)
 
 [connection signal="UpdateBet" from="." to="RaceFinished" method="_on_main_update_bet"]
 [connection signal="UpdateRank" from="." to="RaceFinished" method="_on_main_update_rank"]

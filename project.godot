@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Final_Project_Austin_Kenchanh"
-run/main_scene="uid://hbmhqwtuwbmp"
+run/main_scene="uid://bljolg553n054"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

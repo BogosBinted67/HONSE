@@ -6,8 +6,10 @@ public partial class GameManager : Node
 	public static GameManager Instance {get; private set;}
 
 	public int Speed = 5;
-	public int Money = 100;
+	public int Money = 10000;
 	public int MoneyBetted = 0;
+	public String Purchased = $"10,000";
+	public bool isDarkHonsePurchased = false;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -28,6 +30,10 @@ public partial class GameManager : Node
 	public void BetMoney(int increment)
 	{
 		MoneyBetted += increment;
+	}
+	public void DarkHonsePurchased(bool Purchased)
+	{
+		isDarkHonsePurchased = Purchased;
 	}
 
 }

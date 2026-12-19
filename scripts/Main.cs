@@ -17,6 +17,7 @@ public partial class Main : Node
 	[Export] Label _countdownLBL;
 	[Export] Timer _countdownTimer;
 	[Export] FinishLine _finishLine;
+	[Export] Marker2D _finishLineMarker;
 	[Export] AudioStreamPlayer2D _raceBeginSFX;
 	[Export] AudioStreamPlayer2D _bgMusic;
 	[Export] CanvasLayer _finishScreen;
@@ -49,15 +50,18 @@ public partial class Main : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		float playerDistance = _player.GlobalPosition.DistanceTo(_rival[0].GlobalPosition);
 		float time = (float)_countdownTimer.TimeLeft;
 		_countdownLBL.Text = time.ToString("F0");
 
-		DeterminePlacement();
+		
 		if (finished[0] == true)
 		{
 			_finishScreen.Visible = true;
 			GetWinner();
+		}
+		else
+		{
+			DeterminePlacement();
 		}
 	}
 
@@ -104,10 +108,10 @@ public partial class Main : Node
 	public void DeterminePlacement()
 	{
 		List<float> distance = new List<float>();
-		float pDistance = _racers[0].GlobalPosition.DistanceTo(_finishLine.GlobalPosition);
-		float rOneDistance = _racers[1].GlobalPosition.DistanceTo(_finishLine.GlobalPosition);
-		float rTwoDistance = _racers[2].GlobalPosition.DistanceTo(_finishLine.GlobalPosition);
-		float rThreeDistance = _racers[3].GlobalPosition.DistanceTo(_finishLine.GlobalPosition);
+		float pDistance = _racers[0].GlobalPosition.DistanceTo(_finishLineMarker.GlobalPosition);
+		float rOneDistance = _racers[1].GlobalPosition.DistanceTo(_finishLineMarker.GlobalPosition);
+		float rTwoDistance = _racers[2].GlobalPosition.DistanceTo(_finishLineMarker.GlobalPosition);
+		float rThreeDistance = _racers[3].GlobalPosition.DistanceTo(_finishLineMarker.GlobalPosition);
 		distance.Add(pDistance);
 		distance.Add(rOneDistance);
 		distance.Add(rTwoDistance);
@@ -201,6 +205,7 @@ public partial class Main : Node
 		{
 			finishPlace = $"You Placed, First!";
 			betWon = GameManager.Instance.MoneyBetted * 10;
+			betWon += 1000;
 			GameManager.Instance.AddMoney(betWon);
 			GD.Print("Gamem Manager Money: ", GameManager.Instance.Money);
 		}
@@ -208,6 +213,7 @@ public partial class Main : Node
 		{
 			finishPlace = $"You Placed, Second!";
 			betWon = GameManager.Instance.MoneyBetted * 5;
+			betWon += 500;
 			GameManager.Instance.AddMoney(betWon);
 			GD.Print("Gamem Manager Money: ", GameManager.Instance.Money);
 		}
@@ -215,6 +221,7 @@ public partial class Main : Node
 		{
 			finishPlace = $"You Placed, Third!";
 			betWon = GameManager.Instance.MoneyBetted * 2;
+			betWon += 250;
 			GameManager.Instance.AddMoney(betWon);
 			GD.Print("Gamem Manager Money: ", GameManager.Instance.Money);
 		}
@@ -225,7 +232,8 @@ public partial class Main : Node
 			GameManager.Instance.AddMoney(betWon);
 			GD.Print("Gamem Manager Money: ", GameManager.Instance.Money);
 		}
-		EmitSignal(SignalName.UpdateBet, betWon);
+		EmitSignal(SignalName.UpdateBet, GameManager.Instance.MoneyBetted);
+		EmitSignal(SignalName.UpdateWinnings, betWon);
 		EmitSignal(SignalName.UpdateRank, finishPlace);
 	}
 }

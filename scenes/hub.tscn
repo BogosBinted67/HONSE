@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://b7gad25daodw4" path="res://sprites/honse_worldtiles/grass2.png" id="1_qssp3"]
 [ext_resource type="Script" uid="uid://3oxy6dkxi6ec" path="res://scripts/Hub.cs" id="1_w6xti"]
+[ext_resource type="Texture2D" uid="uid://dje7oojqwhr37" path="res://sprites/honse_worldtiles/background_compressed4.jpg" id="2_hlsmc"]
 [ext_resource type="PackedScene" uid="uid://2q5ukrpvgax8" path="res://scenes/player.tscn" id="3_7wvbm"]
+[ext_resource type="PackedScene" uid="uid://cf27g32ojrwwn" path="res://scenes/shop.tscn" id="4_7wvbm"]
+[ext_resource type="PackedScene" uid="uid://biinyw7hqdhax" path="res://scenes/betting_screen.tscn" id="5_bfqb0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w6xti"]
 texture = ExtResource("1_qssp3")
@@ -15,17 +18,25 @@ tile_size = Vector2i(93, 105)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_w6xti")
 
-[node name="Hub" type="Node" unique_id=1078114645 node_paths=PackedStringArray("_spawn", "_player", "_balance", "_betAmount", "_speedBar")]
+[node name="Hub" type="Node" unique_id=1078114645 node_paths=PackedStringArray("_spawn", "_player", "_balance", "_betAmount", "_darkHonsePrice", "_speedBar", "_shopScreen", "_ui", "_bettngScreen")]
 script = ExtResource("1_w6xti")
 _spawn = NodePath("PlayerSpawn")
 _player = NodePath("Player")
-_balance = NodePath("CanvasLayer/Balance_LBL")
+_balance = NodePath("Balance_LBL")
 _betAmount = NodePath("Bet_BTN/Bet_LBL")
+_darkHonsePrice = NodePath("Shop/price")
 _speedBar = NodePath("SpeedBar")
+_shopScreen = NodePath("Shop")
+_ui = NodePath("UI")
+_bettngScreen = NodePath("BettingScreen")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1958613745]
+[node name="BackgroundCompressed4" type="Sprite2D" parent="." unique_id=262598045]
+position = Vector2(998, 26)
+texture = ExtResource("2_hlsmc")
 
-[node name="Back_BTN" type="Button" parent="CanvasLayer" unique_id=1809334967]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1958613745]
+
+[node name="Back_BTN" type="Button" parent="UI" unique_id=1809334967]
 offset_left = 22.0
 offset_top = 21.0
 offset_right = 166.0
@@ -35,7 +46,7 @@ offset_transform_position_ratio = Vector2(-4.225, 0)
 theme_override_font_sizes/font_size = 59
 text = "Back"
 
-[node name="Train_BTN" type="Button" parent="CanvasLayer" unique_id=2054165642]
+[node name="Train_BTN" type="Button" parent="UI" unique_id=2054165642]
 offset_left = 755.0
 offset_right = 997.0
 offset_bottom = 90.0
@@ -44,7 +55,7 @@ offset_transform_position_ratio = Vector2(-0.24, 0)
 theme_override_font_sizes/font_size = 59
 text = "Training"
 
-[node name="Shop Button" type="Button" parent="CanvasLayer" unique_id=1135855866]
+[node name="Shop Button" type="Button" parent="UI" unique_id=1135855866]
 offset_left = 1001.0
 offset_right = 1152.0
 offset_bottom = 90.0
@@ -53,7 +64,7 @@ offset_transform_position_ratio = Vector2(-0.24, 0)
 theme_override_font_sizes/font_size = 59
 text = "Shop"
 
-[node name="Race_BTN" type="Button" parent="CanvasLayer" unique_id=1915936463]
+[node name="Race_BTN" type="Button" parent="UI" unique_id=1915936463]
 offset_left = 990.0
 offset_top = 542.0
 offset_right = 1133.0
@@ -61,15 +72,6 @@ offset_bottom = 632.0
 size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 59
 text = "Race"
-
-[node name="Balance_LBL" type="Label" parent="CanvasLayer" unique_id=641506271]
-offset_left = 25.5
-offset_top = 562.0
-offset_right = 250.5
-offset_bottom = 644.0
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 59
-text = "Balance: $0"
 
 [node name="SpeedBar" type="ProgressBar" parent="." unique_id=1339025191]
 anchors_preset = 8
@@ -127,7 +129,32 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 36
 text = "$0"
 
-[connection signal="pressed" from="CanvasLayer/Back_BTN" to="." method="_on_back_btn_pressed"]
-[connection signal="pressed" from="CanvasLayer/Train_BTN" to="." method="_on_train_btn_pressed"]
-[connection signal="pressed" from="CanvasLayer/Shop Button" to="." method="_on_shop_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Race_BTN" to="." method="_on_race_btn_pressed"]
+[node name="Shop" parent="." unique_id=1325620540 instance=ExtResource("4_7wvbm")]
+visible = false
+
+[node name="BettingScreen" parent="." unique_id=261741157 instance=ExtResource("5_bfqb0")]
+visible = false
+
+[node name="Balance_LBL" type="Label" parent="." unique_id=641506271]
+z_index = 10
+offset_left = 25.5
+offset_top = 562.0
+offset_right = 349.5
+offset_bottom = 644.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 59
+text = "Balance: $0"
+
+[connection signal="UpdateBalance" from="." to="." method="_on_update_balance"]
+[connection signal="pressed" from="UI/Back_BTN" to="." method="_on_back_btn_pressed"]
+[connection signal="pressed" from="UI/Train_BTN" to="." method="_on_train_btn_pressed"]
+[connection signal="pressed" from="UI/Shop Button" to="." method="_on_shop_button_pressed"]
+[connection signal="pressed" from="UI/Race_BTN" to="." method="_on_race_btn_pressed"]
+[connection signal="pressed" from="Bet_BTN" to="." method="_on_bet_btn_pressed"]
+[connection signal="pressed" from="Shop/Dark_Honse_BTN" to="." method="_on_dark_honse_btn_pressed"]
+[connection signal="pressed" from="Shop/Back_BTN" to="." method="_on_shop_back_btn_pressed"]
+[connection signal="UpdateBetAmount" from="BettingScreen" to="." method="_on_betting_screen_update_bet_amount"]
+[connection signal="pressed" from="BettingScreen/Back_BTN" to="." method="_on_bet_back_btn_pressed"]
+
+[editable path="Shop"]
+[editable path="BettingScreen"]

@@ -1,3 +1,53 @@
 [gd_scene format=3 uid="uid://cf27g32ojrwwn"]
 
-[node name="Shop" type="CanvasLayer" unique_id=1325620540]
+[ext_resource type="Script" uid="uid://cv3hd4ivm4uff" path="res://scripts/Shop.cs" id="1_lx5au"]
+
+[node name="Shop" type="CanvasLayer" unique_id=1325620540 node_paths=PackedStringArray("_bg", "_price")]
+script = ExtResource("1_lx5au")
+_bg = NodePath("ColorRect")
+_price = NodePath("price")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=903251640]
+modulate = Color(1, 1, 1, 0.3254902)
+offset_right = 1154.0
+offset_bottom = 647.0
+color = Color(0, 0, 0, 1)
+
+[node name="Dark_Honse_BTN" type="Button" parent="." unique_id=415184267]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -43.5
+offset_right = -3.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 31
+text = "Dark Honse"
+
+[node name="Back_BTN" type="Button" parent="." unique_id=86085316]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -545.0
+offset_top = -294.0
+offset_right = -408.0
+offset_bottom = -226.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Back
+"
+
+[node name="price" type="Label" parent="." unique_id=1436707966]
+offset_left = 594.0
+offset_top = 275.0
+offset_right = 790.0
+offset_bottom = 348.0
+theme_override_font_sizes/font_size = 53
+text = "$10,000"
