@@ -8,8 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://dq7p85rt7mx5h" path="res://sprites/honse_worldtiles/stable.png" id="6_v2cs6"]
 [ext_resource type="Texture2D" uid="uid://de5jmmsj1cnvw" path="res://icon.svg" id="7_burph"]
 [ext_resource type="Texture2D" uid="uid://dje7oojqwhr37" path="res://sprites/honse_worldtiles/background_compressed4.jpg" id="8_hd6k8"]
+[ext_resource type="PackedScene" uid="uid://b5cijlymecso8" path="res://scenes/train_over.tscn" id="9_svrvl"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kuml"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hd6k8"]
 texture = ExtResource("4_0gcsj")
 texture_region_size = Vector2i(93, 105)
 0:0/0 = 0
@@ -18,9 +19,9 @@ texture_region_size = Vector2i(93, 105)
 [sub_resource type="TileSet" id="TileSet_v2cs6"]
 tile_size = Vector2i(93, 105)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_3kuml")
+sources/0 = SubResource("TileSetAtlasSource_hd6k8")
 
-[node name="MiniGame" type="Node" unique_id=372160027 node_paths=PackedStringArray("_player", "_countdownLBL", "_countdownTimer", "_spawn", "_tiles", "_lifeSprites")]
+[node name="MiniGame" type="Node" unique_id=372160027 node_paths=PackedStringArray("_player", "_countdownLBL", "_countdownTimer", "_spawn", "_tiles", "_lifeSprites", "_trainOver")]
 script = ExtResource("1_0gcsj")
 _fence = ExtResource("5_3kuml")
 _player = NodePath("Player")
@@ -29,12 +30,12 @@ _countdownTimer = NodePath("CountdownTimer")
 _spawn = NodePath("PlayerSpawn")
 _tiles = NodePath("Grass")
 _lifeSprites = [NodePath("Lives/Lives/Life"), NodePath("Lives/Lives/Life2"), NodePath("Lives/Lives/Life3")]
+_trainOver = NodePath("TrainOver")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=95659847]
 position = Vector2(40, 11)
 
-[node name="Player" parent="." unique_id=1162046563 node_paths=PackedStringArray("_teleport") instance=ExtResource("1_gn4em")]
-_teleport = NodePath("../PlayerSpawn")
+[node name="Player" parent="." unique_id=1162046563 instance=ExtResource("1_gn4em")]
 jump = 500.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1914582946]
@@ -88,14 +89,17 @@ texture = ExtResource("7_burph")
 layout_mode = 2
 texture = ExtResource("7_burph")
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=674346847]
+[node name="BG" type="ParallaxBackground" parent="." unique_id=674346847]
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1498508807]
+[node name="ParallaxLayer" type="ParallaxLayer" parent="BG" unique_id=1498508807]
 motion_mirroring = Vector2(4032, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1617475034]
+[node name="Sprite2D" type="Sprite2D" parent="BG/ParallaxLayer" unique_id=1617475034]
 position = Vector2(1179, -461)
 texture = ExtResource("8_hd6k8")
+
+[node name="TrainOver" parent="." unique_id=1777391812 instance=ExtResource("9_svrvl")]
+visible = false
 
 [connection signal="UpdateHealth" from="Player" to="." method="_on_player_update_health"]
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timeout"]

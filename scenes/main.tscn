@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://83rv8qxhk8wl" path="res://audio/trumpet(bitcrush).mp3" id="9_choun"]
 [ext_resource type="AudioStream" uid="uid://bp2ljtql4qyrx" path="res://audio/Rossini William Tell Overture Final(bitcrushed).mp3" id="10_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://dje7oojqwhr37" path="res://sprites/honse_worldtiles/background_compressed4.jpg" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dfrqs4vflk72e" path="res://scenes/race_finished.tscn" id="12_eb6dy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
 texture = ExtResource("6_tipki")
@@ -32,17 +33,20 @@ tile_size = Vector2i(68, 95)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_choun")
 
-[node name="Main" type="Node" unique_id=235152832 node_paths=PackedStringArray("_placement", "_spawn", "_rival", "_player", "_countdownLBL", "_countdownTimer", "_finishLine", "_raceBeginSFX", "_bgMusic")]
+[node name="Main" type="Node" unique_id=235152832 node_paths=PackedStringArray("_placement", "_spawn", "_rival", "_racers", "_player", "_countdownLBL", "_countdownTimer", "_finishLine", "_raceBeginSFX", "_bgMusic", "_finishScreen")]
 script = ExtResource("1_tefeu")
 _placement = [NodePath("Racers/Player/PlayerPlacement"), NodePath("Racers/Rival/RivalPlacement"), NodePath("Racers/Rival2/Rival2Placement"), NodePath("Racers/Rival3/Rival3Placement")]
 _spawn = [NodePath("Spawn/PlayerSpawn"), NodePath("Spawn/RivalSpawn"), NodePath("Spawn/Rival2Spawn"), NodePath("Spawn/Rival3Spawn")]
 _rival = [NodePath("Racers/Rival"), NodePath("Racers/Rival2"), NodePath("Racers/Rival3")]
+_racers = [NodePath("Racers/Player"), NodePath("Racers/Rival"), NodePath("Racers/Rival2"), NodePath("Racers/Rival3")]
 _player = NodePath("Racers/Player")
 _countdownLBL = NodePath("Countdown/Countdown_LBL")
 _countdownTimer = NodePath("CountdownTimer")
 _finishLine = NodePath("FinishLine")
 _raceBeginSFX = NodePath("RaceBeginSFX")
 _bgMusic = NodePath("Racers/Player/BG")
+_finishScreen = NodePath("RaceFinished")
+finished = Array[bool]([false, false, false, false])
 
 [node name="Racers" type="Node" parent="." unique_id=97102353]
 
@@ -50,6 +54,7 @@ _bgMusic = NodePath("Racers/Player/BG")
 z_index = 4
 position = Vector2(-313, -577)
 collision_layer = 2
+Speed = 16
 
 [node name="Camera2D" type="Camera2D" parent="Racers/Player" unique_id=462320322]
 
@@ -70,7 +75,7 @@ text = "1st"
 position = Vector2(313, 577)
 stream = ExtResource("10_ya4ey")
 
-[node name="Rival" parent="Racers" unique_id=1962511738 instance=ExtResource("4_jyhfs")]
+[node name="Rival" parent="Racers" unique_id=1962511738 groups=["rival1"] instance=ExtResource("4_jyhfs")]
 z_index = 3
 position = Vector2(185, -191)
 collision_layer = 2
@@ -88,7 +93,7 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 46
 text = "1st"
 
-[node name="Rival2" parent="Racers" unique_id=14692602 instance=ExtResource("4_jyhfs")]
+[node name="Rival2" parent="Racers" unique_id=14692602 groups=["rival2"] instance=ExtResource("4_jyhfs")]
 z_index = 2
 position = Vector2(1163, -205)
 collision_layer = 2
@@ -106,7 +111,7 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 46
 text = "1st"
 
-[node name="Rival3" parent="Racers" unique_id=85948576 instance=ExtResource("4_jyhfs")]
+[node name="Rival3" parent="Racers" unique_id=85948576 groups=["rival3"] instance=ExtResource("4_jyhfs")]
 position = Vector2(666, -197)
 collision_layer = 2
 
@@ -176,6 +181,12 @@ motion_mirroring = Vector2(4032, 0)
 position = Vector2(1179, -461)
 texture = ExtResource("11_ya4ey")
 
+[node name="RaceFinished" parent="." unique_id=915808263 instance=ExtResource("12_eb6dy")]
+visible = false
+
+[connection signal="UpdateBet" from="." to="RaceFinished" method="_on_main_update_bet"]
+[connection signal="UpdateRank" from="." to="RaceFinished" method="_on_main_update_rank"]
+[connection signal="UpdateWinnings" from="." to="RaceFinished" method="_on_main_update_winnings"]
 [connection signal="body_entered" from="FinishLine" to="." method="_on_finish_line_body_entered"]
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timeout"]
 

@@ -16,7 +16,9 @@ public partial class Fence : Node2D
 		if (col is Player player)
 		{
 			player.Speed++;
+			GameManager.Instance.AddSpeed(1);
 			GD.Print("Speed: ", player.Speed);
+			
 		}
 	}
 	public void _on_despawn_screen_exited()

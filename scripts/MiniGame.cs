@@ -11,14 +11,19 @@ public partial class MiniGame : Node
 	[Export] Marker2D _spawn;
 	[Export] TileMapLayer _tiles;
 	[Export] Array<TextureRect> _lifeSprites;
+	[Export] TrainOver _trainOver;
 	int chunkRange = 16;
 	int fenceSpawnRange = 20;
 	int lastCheckTileX = int.MinValue;
 	bool canSpawn = true;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_player.Position = _spawn.Position;
+		_player.Speed = GameManager.Instance.Speed;
+		GD.Print("Player Speed:", _player.Speed);
+		GD.Print("GameManager Speed:", GameManager.Instance.Speed);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -62,11 +67,6 @@ public partial class MiniGame : Node
 			}
 		}
 	}
-	public override void _PhysicsProcess(double delta)
-	{
-
-	}
-
 
 	public void _on_countdown_timeout()
 	{
@@ -102,7 +102,7 @@ public partial class MiniGame : Node
 		{
 			_lifeSprites[0].Visible = false;
 			_player.ChangeState(Player.State.DECLINE);
-			//emit gameover.
+			_trainOver.Visible = true;
 		}
 	}
 

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bljolg553n054"]
 
+[ext_resource type="Script" uid="uid://cu21n5yyrr07r" path="res://scripts/Title.cs" id="1_4ignj"]
+
 [node name="Title" type="CanvasLayer" unique_id=112092404]
+script = ExtResource("1_4ignj")
 
 [node name="Title_LBL" type="Label" parent="." unique_id=730733506]
 offset_left = 53.0
@@ -51,3 +54,7 @@ flat = true
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=174822742]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[connection signal="pressed" from="VBoxContainer/Start_BTN" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings_BTN" to="." method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit_BTN" to="." method="_on_quit_btn_pressed"]

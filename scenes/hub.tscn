@@ -4,17 +4,21 @@
 [ext_resource type="Script" uid="uid://3oxy6dkxi6ec" path="res://scripts/Hub.cs" id="1_w6xti"]
 [ext_resource type="PackedScene" uid="uid://2q5ukrpvgax8" path="res://scenes/player.tscn" id="3_7wvbm"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d1od2"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w6xti"]
 texture = ExtResource("1_qssp3")
 texture_region_size = Vector2i(93, 105)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-46.5, -17.5, 46.5, -17.5, 46.5, 52.5, -46.5, 52.5)
 
-[sub_resource type="TileSet" id="TileSet_w6xti"]
+[sub_resource type="TileSet" id="TileSet_7wvbm"]
 tile_size = Vector2i(93, 105)
-sources/0 = SubResource("TileSetAtlasSource_d1od2")
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_w6xti")
 
-[node name="Hub" type="Node" unique_id=1078114645]
+[node name="Hub" type="Node" unique_id=1078114645 node_paths=PackedStringArray("_spawn", "_player")]
 script = ExtResource("1_w6xti")
+_spawn = NodePath("PlayerSpawn")
+_player = NodePath("Player")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1958613745]
 
@@ -63,7 +67,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 733
 
-[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer2" unique_id=641506271]
+[node name="Balance_LBL" type="Label" parent="CanvasLayer/HBoxContainer2" unique_id=641506271]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 59
@@ -75,20 +79,65 @@ size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 59
 text = "Race"
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1420213958]
-anchors_preset = 5
+[node name="SpeedBar" type="ProgressBar" parent="." unique_id=1339025191]
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -21.5
-offset_right = 21.5
-offset_bottom = 40.0
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -305.0
+offset_right = 101.74072
+offset_bottom = -278.0
 grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
-value = 45.0
+min_value = 100.0
+max_value = 130.0
+step = 1.0
+value = 100.0
 
-[node name="Grass" type="TileMapLayer" parent="." unique_id=142803028 groups=["ground"]]
-z_index = 5
-tile_map_data = PackedByteArray("AAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAD//wYAAAAAAAAAAAD+/wYAAAAAAAAAAAD9/wYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_w6xti")
+[node name="Label" type="Label" parent="SpeedBar" unique_id=113678704]
+layout_mode = 0
+offset_left = -126.0
+offset_top = -18.0
+offset_right = 11.195129
+offset_bottom = 32.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 36
+text = "Speed"
+
+[node name="Label" type="Label" parent="SpeedBar/Label" unique_id=886373440]
+layout_mode = 0
+offset_left = -126.0
+offset_top = 473.0
+offset_right = 11.195129
+offset_bottom = 523.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 36
+text = "$0"
 
 [node name="Player" parent="." unique_id=1162046563 instance=ExtResource("3_7wvbm")]
+
+[node name="Grass" type="TileMapLayer" parent="." unique_id=1946156094 groups=["ground"]]
+z_index = 5
+tile_map_data = PackedByteArray("AAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAANAAUAAAAAAAAAAAD//wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD9/wUAAAAAAAAAAAAQAAUAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_7wvbm")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=751191018]
+position = Vector2(496, 492)
+
+[node name="Back_BTN" type="Button" parent="." unique_id=1772073211]
+offset_left = 23.0
+offset_top = 454.0
+offset_right = 167.0
+offset_bottom = 544.0
+size_flags_horizontal = 0
+offset_transform_position_ratio = Vector2(-4.225, 0)
+theme_override_font_sizes/font_size = 59
+text = "Bet"
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Back_BTN" to="." method="_on_back_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Train_BTN" to="." method="_on_train_btn_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Shop Button" to="." method="_on_shop_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer2/Race_BTN" to="." method="_on_race_btn_pressed"]

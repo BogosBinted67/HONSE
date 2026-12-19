@@ -6,7 +6,6 @@ public partial class Player : RigidBody2D
 	[Signal] public delegate int UpdateHealthEventHandler(int newHealth);
 	[Export] AnimatedSprite2D _animSprite;
 	[Export] RayCast2D _ray;
-	[Export] Marker2D _teleport;
 	public enum State
 	{
 		IDLE,
@@ -22,7 +21,7 @@ public partial class Player : RigidBody2D
 	[Export] float jump = 400;
 
 	bool isGrounded = true;
-	bool canTelport = false;
+
 	[Export] int lives = 3;
 	public int Lives 
 	{
@@ -36,6 +35,8 @@ public partial class Player : RigidBody2D
 			EmitSignal(SignalName.UpdateHealth, lives);
 		}
 	}
+
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -73,21 +74,39 @@ public partial class Player : RigidBody2D
 	}
 	public override void _IntegrateForces(PhysicsDirectBodyState2D phyState)
 	{
-
+		Vector2 velocity = phyState.LinearVelocity;
+		if (GetTree().CurrentScene.Name == "Hub")
+		{	
+			ChangeState(State.WALKING);
+			Vector2I screenSize = GetWindow().Size;
+			Vector2 target = GetGlobalMousePosition();
+			GD.Print(target);
+			Vector2 mouseDis = target - this.GlobalPosition;
+			Vector2 flip = screenSize/2;
+			if (mouseDis.Length() > 6f)
+			{
+				velocity.X = mouseDis.Normalized().X * baseSpeed * Speed;
+			}
+			if (target < flip)
+			{
+				_animSprite.FlipH = true;
+			}
+			else
+			{
+				_animSprite.FlipH = false;
+			}
+			Transform2D pos = phyState.Transform;
+			pos.Origin.X = Mathf.Wrap(pos.Origin.X, 0, screenSize.X);
+			phyState.Transform = pos;
+		}
+		
 		if (currentState == State.RUNNING)
 		{
-			Vector2 velocity = phyState.LinearVelocity;
-			/* Transform2D pos = phyState.Transform;
-			if (canTelport == true)
-			{
-				pos.Origin = _teleport.Position;
-				phyState.Transform = pos;
-				canTelport = false;
-			} */
 			velocity.X =  baseSpeed * Speed;
-			phyState.LinearVelocity = velocity;
-
+			
 		}
+		phyState.LinearVelocity = velocity;
+
 	}
 	public void ChangeState(State newState)
 	{
@@ -112,9 +131,5 @@ public partial class Player : RigidBody2D
 				_animSprite.Play("head_shake");
 				break;
 		}
-	}
-	public void Teleport()
-	{
-		canTelport = true;
 	}
 }

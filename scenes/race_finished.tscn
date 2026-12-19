@@ -1,3 +1,74 @@
 [gd_scene format=3 uid="uid://dfrqs4vflk72e"]
 
-[node name="RaceFinished" type="CanvasLayer" unique_id=915808263]
+[ext_resource type="Script" uid="uid://bhscfotmulle7" path="res://scripts/RaceFinished.cs" id="1_lpkwc"]
+
+[node name="RaceFinished" type="CanvasLayer" unique_id=915808263 node_paths=PackedStringArray("_bg", "_betLBL", "_placementLBL", "_winningsLBL")]
+script = ExtResource("1_lpkwc")
+_bg = NodePath("ColorRect")
+_betLBL = NodePath("Bet")
+_placementLBL = NodePath("Rank_LBL")
+_winningsLBL = NodePath("BetResults")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1398439078]
+modulate = Color(1, 1, 1, 0.3254902)
+offset_right = 1154.0
+offset_bottom = 647.0
+color = Color(0, 0, 0, 1)
+
+[node name="Rank_LBL" type="Label" parent="." unique_id=1857928377]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -329.0
+offset_top = 118.0
+offset_right = 329.0
+offset_bottom = 201.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 58
+text = "YOU PLACED, SECOND"
+uppercase = true
+
+[node name="Bet" type="Label" parent="." unique_id=1656507557]
+offset_left = 275.0
+offset_top = 214.0
+offset_right = 488.0
+offset_bottom = 281.0
+theme_override_font_sizes/font_size = 48
+text = "You Bet:"
+uppercase = true
+
+[node name="BetResults" type="Label" parent="." unique_id=829026715]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.5
+offset_top = -40.0
+offset_right = 332.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "YOU WON: "
+uppercase = true
+
+[node name="ReturnButton" type="Button" parent="." unique_id=1707134964]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.5
+offset_top = 69.0
+offset_right = 108.5
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 63
+text = "Return to Hub"
+
+[connection signal="pressed" from="ReturnButton" to="." method="_on_return_button_pressed"]
