@@ -1,9 +1,30 @@
 [gd_scene format=3 uid="uid://bljolg553n054"]
 
 [ext_resource type="Script" uid="uid://cu21n5yyrr07r" path="res://scripts/Title.cs" id="1_4ignj"]
+[ext_resource type="Texture2D" uid="uid://cy45bal7bl3aa" path="res://sprites/dark_title.png" id="2_p6dhs"]
+[ext_resource type="Texture2D" uid="uid://beuhwfcnwddp2" path="res://sprites/honse_title.png" id="2_wosw1"]
+[ext_resource type="PackedScene" uid="uid://bxmtqkkf0lntk" path="res://scenes/credits.tscn" id="4_pyl7j"]
+[ext_resource type="AudioStream" uid="uid://bp2ljtql4qyrx" path="res://audio/Rossini William Tell Overture Final(bitcrushed).mp3" id="5_b3w7a"]
 
-[node name="Title" type="CanvasLayer" unique_id=112092404]
+[sub_resource type="Animation" id="Animation_p6dhs"]
+resource_name = "credits"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pyl7j"]
+_data = {
+&"credits": SubResource("Animation_p6dhs")
+}
+
+[node name="Title" type="CanvasLayer" unique_id=112092404 node_paths=PackedStringArray("_BG")]
 script = ExtResource("1_4ignj")
+_BG = NodePath("TextureRect")
+darkTitle = ExtResource("2_p6dhs")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=357793408]
+offset_top = -306.0
+offset_right = 1151.0
+offset_bottom = 845.0
+texture = ExtResource("2_wosw1")
+expand_mode = 4
 
 [node name="Title_LBL" type="Label" parent="." unique_id=730733506]
 offset_left = 53.0
@@ -37,10 +58,10 @@ text = "START
 flat = true
 alignment = 0
 
-[node name="Settings_BTN" type="Button" parent="VBoxContainer" unique_id=139798386]
+[node name="Credits_BTN" type="Button" parent="VBoxContainer" unique_id=139798386]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
-text = "SETTINGS"
+text = "Credits"
 flat = true
 alignment = 0
 
@@ -55,6 +76,20 @@ flat = true
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=926480836]
+libraries/ = SubResource("AnimationLibrary_pyl7j")
+
+[node name="Credits" parent="." unique_id=1970895871 instance=ExtResource("4_pyl7j")]
+
+[node name="BG" type="AudioStreamPlayer2D" parent="." unique_id=1119997483]
+position = Vector2(313, 577)
+stream = ExtResource("5_b3w7a")
+autoplay = true
+
 [connection signal="pressed" from="VBoxContainer/Start_BTN" to="." method="_on_start_btn_pressed"]
-[connection signal="pressed" from="VBoxContainer/Settings_BTN" to="." method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits_BTN" to="." method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits_BTN" to="Credits" method="_on_credits_btn_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit_BTN" to="." method="_on_quit_btn_pressed"]
+[connection signal="animation_finished" from="Credits/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+
+[editable path="Credits"]

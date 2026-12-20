@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://0vfwdfosbavq"]
+
+[ext_resource type="Script" uid="uid://r74fcdt0dgfk" path="res://scripts/Obstacle.cs" id="1_7ukg5"]
+[ext_resource type="Texture2D" uid="uid://odw7supfbdwx" path="res://sprites/bannan/0001.png" id="2_bl8p2"]
+[ext_resource type="Texture2D" uid="uid://bwrryasmvb0vd" path="res://sprites/bannan/0002.png" id="3_croka"]
+[ext_resource type="Texture2D" uid="uid://f6ec2qqnpymm" path="res://sprites/bannan/0003.png" id="4_6h5oe"]
+[ext_resource type="Texture2D" uid="uid://jawoerkypltr" path="res://sprites/bannan/0004.png" id="5_idbsq"]
+[ext_resource type="Texture2D" uid="uid://cf0slmefvhp5j" path="res://sprites/bannan/0005.png" id="6_nff2i"]
+[ext_resource type="Texture2D" uid="uid://4lrn444wk3nm" path="res://sprites/bannan/0006.png" id="7_iafri"]
+[ext_resource type="Texture2D" uid="uid://dxqwdijb2a67x" path="res://sprites/bannan/0007.png" id="8_2ebg6"]
+[ext_resource type="Texture2D" uid="uid://bhotfqa12gcev" path="res://sprites/bannan/0008.png" id="9_ux1bk"]
+[ext_resource type="Texture2D" uid="uid://cgwmq5yjj1ofk" path="res://sprites/bannan/0009.png" id="10_psm4a"]
+[ext_resource type="Texture2D" uid="uid://y50xxygjp5k3" path="res://sprites/bannan/0010.png" id="11_ecb7i"]
+[ext_resource type="Texture2D" uid="uid://cyyev8ki8tg11" path="res://sprites/bannan/0011.png" id="12_qx32r"]
+[ext_resource type="Texture2D" uid="uid://73vehkb5ymhs" path="res://sprites/bannan/0012.png" id="13_i2l0l"]
+[ext_resource type="Texture2D" uid="uid://cxsj08jijs36t" path="res://sprites/bannan/0013.png" id="14_msona"]
+[ext_resource type="Texture2D" uid="uid://7grb2excrhi3" path="res://sprites/bannan/0014.png" id="15_72j8t"]
+[ext_resource type="Texture2D" uid="uid://dcoqb86uxa4ay" path="res://sprites/bannan/0015.png" id="16_m3k15"]
+[ext_resource type="Texture2D" uid="uid://ce8hndtvvw1tp" path="res://sprites/bannan/0016.png" id="17_7iq0v"]
+[ext_resource type="Texture2D" uid="uid://3kbinc0kcapa" path="res://sprites/bannan/0017.png" id="18_xsa5x"]
+[ext_resource type="Texture2D" uid="uid://ds0x6xfac4tnt" path="res://sprites/bannan/0018.png" id="19_qef2f"]
+[ext_resource type="Texture2D" uid="uid://c0gffplk6edvu" path="res://sprites/bannan/0019.png" id="20_14uis"]
+[ext_resource type="Texture2D" uid="uid://c44q72pilabh4" path="res://sprites/bannan/0020.png" id="21_f3108"]
+[ext_resource type="Texture2D" uid="uid://bno5rjo0opjf6" path="res://sprites/bannan/0021.png" id="22_v8gbp"]
+[ext_resource type="Texture2D" uid="uid://83odrs281gq0" path="res://sprites/bannan/0022.png" id="23_rvkxo"]
+[ext_resource type="Texture2D" uid="uid://cw5b15j3q58k1" path="res://sprites/bannan/0023.png" id="24_lq6gm"]
+[ext_resource type="Texture2D" uid="uid://bv5ey0627q3a1" path="res://sprites/bannan/0024.png" id="25_j10mw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jft03"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bl8p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_croka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6h5oe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_idbsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nff2i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iafri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2ebg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ux1bk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_psm4a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ecb7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qx32r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_i2l0l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_msona")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_72j8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_m3k15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_7iq0v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_xsa5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_qef2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_14uis")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_f3108")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_v8gbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_rvkxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_lq6gm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_j10mw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_08xd7"]
+size = Vector2(32, 79)
+
+[node name="Obstacle" type="Area2D" unique_id=124520739]
+script = ExtResource("1_7ukg5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=493864576]
+sprite_frames = SubResource("SpriteFrames_jft03")
+autoplay = "default"
+frame = 14
+frame_progress = 0.8193908
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=741694556]
+position = Vector2(6, -0.5)
+shape = SubResource("RectangleShape2D_08xd7")
+
+[node name="despawn" type="VisibleOnScreenNotifier2D" parent="." unique_id=922609658]
+position = Vector2(82, -2)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="despawn" to="." method="_on_despawn_screen_exited"]

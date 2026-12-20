@@ -7,6 +7,8 @@ public partial class MiniGame : Node
 	[Signal] public delegate int UpdateSpeedEventHandler(int newSpeed);
 
 	[Export] PackedScene _fence;
+	[Export] PackedScene _obstacle;
+	[Export] PackedScene _coin;
 	[Export] Player _player;
 	[Export] Label _countdownLBL;
 	[Export] Timer _countdownTimer;
@@ -19,6 +21,7 @@ public partial class MiniGame : Node
 	int lastCheckTileX = int.MinValue;
 	bool canSpawn = true;
 	[Export] AudioStreamPlayer2D _bgMusic;
+	[Export] Texture2D darkIcon;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -26,6 +29,13 @@ public partial class MiniGame : Node
 		_player.Speed = GameManager.Instance.Speed;
 		GD.Print("Player Speed:", _player.Speed);
 		GD.Print("GameManager Speed:", GameManager.Instance.Speed);
+		if (GameManager.Instance.isDarkHonsePurchased == true)
+		{
+			for (int i = 0; i < _lifeSprites.Count; i++)
+			{
+				_lifeSprites[i].Texture = darkIcon;
+			}	
+		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -51,15 +61,33 @@ public partial class MiniGame : Node
 			for (int i = 0; i < chunkRange; i++)
 			{
 				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 1), 0, new Vector2I(0, 0));
+				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 2), 1, new Vector2I(0, 0));
+				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 3), 1, new Vector2I(0, 0));
+				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 4), 1, new Vector2I(0, 0));
+				SpawnTiles(new Vector2I(tileCoords.X + chunkRange + i, 5), 1, new Vector2I(0, 0));
+				
 			}
-			
 			if (tileCoords.X % fenceSpawnRange == 0)
 			{
-				int chance = GD.RandRange(0, 1	);
+				int chance = GD.RandRange(0, 1);
 				if (chance == 1)
 				{
 					SpawnFence((int)globalPos.X + 2000);
 					GD.Print("Fence spawned");
+				}
+				else
+				{
+					int chancef = GD.RandRange(0, 1);
+					if (chancef == 1)
+					{
+						SpawnObstacle((int)globalPos.X + 2000);
+						GD.Print("obstacle spawned");
+					}
+					else
+					{
+						SpawnCoin((int)globalPos.X + 2000);
+						GD.Print("coin spawned");
+					}
 				}
 			}
 		}
@@ -92,6 +120,18 @@ public partial class MiniGame : Node
 		Fence f = (Fence)_fence.Instantiate();
 		AddChild(f);
 		f.GlobalPosition = new Vector2(xPos, f.GlobalPosition.Y);
+	}
+	public void SpawnObstacle(int xPos)
+	{
+		Obstacle o = (Obstacle)_obstacle.Instantiate();
+		AddChild(o);
+		o.GlobalPosition = new Vector2(xPos, o.GlobalPosition.Y);
+	}
+	public void SpawnCoin(int xPos)
+	{
+		Coin c = (Coin)_coin.Instantiate();
+		AddChild(c);
+		c.GlobalPosition = new Vector2(xPos, c.GlobalPosition.Y);
 	}
 
 	void _on_player_update_health(int life)

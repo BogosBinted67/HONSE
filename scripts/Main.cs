@@ -54,12 +54,7 @@ public partial class Main : Node
 		_countdownLBL.Text = time.ToString("F0");
 
 		
-		if (finished[0] == true)
-		{
-			_finishScreen.Visible = true;
-			GetWinner();
-		}
-		else
+		if (finished[0] == false)
 		{
 			DeterminePlacement();
 		}
@@ -82,7 +77,9 @@ public partial class Main : Node
 		{
 			GD.Print("Player Finished");
 			finished[0] = true;
-			_player.ChangeState(Player.State.VICTORY);
+			_player.ChangeState(Player.State.VICTORY);	
+			_finishScreen.Visible = true;
+			GetWinner();
 		}
 		if (col is Rival rival)
 		{
@@ -102,7 +99,7 @@ public partial class Main : Node
 			}
 
 		}
-
+		
 	}
 
 	public void DeterminePlacement()
@@ -208,6 +205,7 @@ public partial class Main : Node
 			betWon += 1000;
 			GameManager.Instance.AddMoney(betWon);
 			GD.Print("Gamem Manager Money: ", GameManager.Instance.Money);
+			_player.ChangeState(Player.State.VICTORY);
 		}
 		else if (_placement[0].Text == placeSecond)
 		{
@@ -231,6 +229,7 @@ public partial class Main : Node
 			betWon = GameManager.Instance.MoneyBetted * 0;
 			GameManager.Instance.AddMoney(betWon);
 			GD.Print("Gamem Manager Money: ", GameManager.Instance.Money);
+			_player.ChangeState(Player.State.DECLINE);
 		}
 		EmitSignal(SignalName.UpdateBet, GameManager.Instance.MoneyBetted);
 		EmitSignal(SignalName.UpdateWinnings, betWon);

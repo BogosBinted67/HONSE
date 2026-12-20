@@ -6,7 +6,7 @@ public partial class GameManager : Node
 	public static GameManager Instance {get; private set;}
 
 	public int Speed = 5;
-	public int Money = 10000;
+	public int Money = 1000;
 	public int MoneyBetted = 0;
 	public String Purchased = $"10,000";
 	public bool isDarkHonsePurchased = false;

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dje7oojqwhr37" path="res://sprites/honse_worldtiles/background_compressed4.jpg" id="2_hlsmc"]
 [ext_resource type="PackedScene" uid="uid://2q5ukrpvgax8" path="res://scenes/player.tscn" id="3_7wvbm"]
 [ext_resource type="PackedScene" uid="uid://cf27g32ojrwwn" path="res://scenes/shop.tscn" id="4_7wvbm"]
+[ext_resource type="Texture2D" uid="uid://b7kq0psga1sx8" path="res://sprites/grass_top.png" id="5_3wyi3"]
 [ext_resource type="PackedScene" uid="uid://biinyw7hqdhax" path="res://scenes/betting_screen.tscn" id="5_bfqb0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w6xti"]
@@ -13,10 +14,16 @@ texture_region_size = Vector2i(93, 105)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-46.5, -17.5, 46.5, -17.5, 46.5, 52.5, -46.5, 52.5)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_441x5"]
+texture = ExtResource("5_3wyi3")
+texture_region_size = Vector2i(93, 105)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_7wvbm"]
 tile_size = Vector2i(93, 105)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_w6xti")
+sources/1 = SubResource("TileSetAtlasSource_441x5")
 
 [node name="Hub" type="Node" unique_id=1078114645 node_paths=PackedStringArray("_spawn", "_player", "_balance", "_betAmount", "_darkHonsePrice", "_speedBar", "_shopScreen", "_ui", "_bettngScreen")]
 script = ExtResource("1_w6xti")
@@ -103,7 +110,7 @@ text = "Speed"
 
 [node name="Grass" type="TileMapLayer" parent="." unique_id=1946156094 groups=["ground"]]
 z_index = 5
-tile_map_data = PackedByteArray("AAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAANAAUAAAAAAAAAAAD//wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD9/wUAAAAAAAAAAAAQAAUAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAANAAUAAAAAAAAAAAD//wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD9/wUAAAAAAAAAAAAQAAUAAAAAAAAAAAD9/wYAAQAAAAAAAAD+/wYAAQAAAAAAAAD//wYAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAACAAYAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAYAAQAAAAAAAAAFAAYAAQAAAAAAAAAGAAYAAQAAAAAAAAAHAAYAAQAAAAAAAAAIAAYAAQAAAAAAAAAJAAYAAQAAAAAAAAAKAAYAAQAAAAAAAAALAAYAAQAAAAAAAAAMAAYAAQAAAAAAAAANAAYAAQAAAAAAAAAOAAYAAQAAAAAAAAAPAAYAAQAAAAAAAAAQAAYAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_7wvbm")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=751191018]
